@@ -67,7 +67,7 @@ services:
         curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to /usr/local/bin
       fi &&
       export PATH="$${PATH}:$${HOME}/.cargo/bin" &&
-      just migrate"
+      diesel migration --database-url "$${DATABASE_URL}" run --migration-dir /app/migrations --config-file /dev/null"
     working_dir: /app
     networks:
       - router_net
@@ -105,7 +105,7 @@ services:
       - SEED_FILE=/seed.toml
       - WORKSPACE_ID=dev
       - ORG_ID=localorg
-    command: sh -c "apk add --no-cache curl jq yq && sh /seed_superposition.sh"
+    command: sh -c "apk add --no-cache bash curl jq yq && bash /seed_superposition.sh"
     restart: "no"
 
   mailhog:
